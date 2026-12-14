@@ -1,0 +1,105 @@
+/* Component styles (plain CSS so they work with the Tailwind CDN build). Palette: Tailwind slate + blue. */
+
+[data-file-protocol] #app { display: none; }
+
+.card {
+    background: #0f172a;               /* slate-900 */
+    border: 1px solid #1e293b;          /* slate-800 */
+    border-radius: 1rem;
+    padding: 1rem 1.1rem;
+}
+.card-title { font-weight: 600; color: #e2e8f0; font-size: .95rem; }
+
+.btn-primary, .btn-secondary, .btn-danger {
+    border-radius: 9999px; padding: .5rem 1.1rem; font-weight: 500; font-size: .9rem;
+    transition: background-color .15s, opacity .15s; white-space: nowrap;
+}
+.btn-primary { background: #2563eb; color: #fff; }
+.btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+.btn-secondary { background: #334155; color: #f1f5f9; }
+.btn-secondary:hover:not(:disabled) { background: #475569; }
+.btn-danger { background: #450a0a; color: #fca5a5; border: 1px solid #7f1d1d; }
+.btn-danger:hover:not(:disabled) { background: #7f1d1d; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+.link-btn { color: #60a5fa; font-size: .8rem; }
+.link-btn:hover { text-decoration: underline; }
+
+.ctl {
+    background: #334155; color: #f1f5f9; border-radius: 9999px; min-width: 2.75rem; height: 2.5rem; padding: 0 .7rem;
+    font-weight: 500; transition: background-color .15s;
+}
+.ctl:hover:not(:disabled) { background: #475569; }
+.ctl-play {
+    background: #2563eb; color: #fff; border-radius: 9999px; width: 3.4rem; height: 3.4rem; font-size: 1.3rem;
+    transition: background-color .15s; margin: 0 .25rem;
+}
+.ctl-play:hover:not(:disabled) { background: #1d4ed8; }
+
+.input {
+    background: #020617; border: 1px solid #334155; border-radius: .5rem; padding: .35rem .5rem; color: #f1f5f9;
+    font-size: .85rem;
+}
+.input:focus { outline: 2px solid #2563eb; outline-offset: 0; border-color: transparent; }
+select.input { max-width: 100%; }
+
+.tab-btn {
+    padding: .55rem 1rem; font-size: .9rem; color: #94a3b8; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.tab-btn:hover { color: #e2e8f0; }
+.tab-btn.active { color: #f1f5f9; border-bottom-color: #3b82f6; font-weight: 500; }
+
+.progress { height: .5rem; background: #1e293b; border-radius: 9999px; overflow: hidden; }
+.progress > div { height: 100%; background: #3b82f6; border-radius: 9999px; transition: width .25s; }
+
+.choice {
+    display: flex; gap: .6rem; align-items: flex-start; padding: .7rem .8rem; border: 1px solid #334155;
+    border-radius: .75rem; cursor: pointer; font-size: .875rem; transition: border-color .15s, background-color .15s;
+}
+.choice:hover { background: #111c33; }
+.choice:has(input[type=radio]:checked) { border-color: #3b82f6; background: #0b1a38; }
+.choice > input { margin-top: .2rem; accent-color: #3b82f6; }
+.choice small { display: block; color: #94a3b8; font-size: .75rem; margin-top: .15rem; line-height: 1.35; }
+
+kbd {
+    background: #1e293b; border: 1px solid #334155; border-bottom-width: 2px; border-radius: .3rem;
+    padding: 0 .35rem; font-size: .75rem; font-family: ui-monospace, monospace;
+}
+
+/* Chapter list */
+.ch-item {
+    display: flex; gap: .5rem; align-items: baseline; width: 100%; text-align: left; padding: .3rem .5rem;
+    border-radius: .5rem; color: #cbd5e1;
+}
+.ch-item:hover { background: #1e293b; }
+.ch-item.current { background: #172554; color: #fff; }
+.ch-item .ch-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-item .ch-time { font-size: .7rem; color: #64748b; font-family: ui-monospace, monospace; }
+
+/* Reader */
+.reader {
+    max-height: calc(100vh - 21rem); min-height: 16rem; overflow-y: auto; padding: 1.5rem clamp(1rem, 4vw, 2.75rem);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; font-size: 1.1rem; line-height: 1.75; color: #cbd5e1;
+    scroll-behavior: smooth;
+}
+.reader h2 { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 1.35rem; font-weight: 700; color: #f1f5f9; margin-bottom: 1rem; }
+.reader p { margin-bottom: .9em; max-width: 46rem; }
+.reader .seg { cursor: pointer; border-radius: .2rem; transition: background-color .2s; }
+.reader .seg:hover { background: #1e293b; }
+.reader .seg.active { background: #1e3a8a; color: #fff; box-shadow: 0 0 0 2px #1e3a8a; }
+.reader .seg mark { background: #fbbf24; color: #111827; border-radius: .15rem; }
+.reader .ch-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; font-family: ui-sans-serif, system-ui, sans-serif; }
+
+#library-list li { display: flex; align-items: center; gap: .25rem; }
+#library-list .lib-open { flex: 1; min-width: 0; text-align: left; padding: .3rem .5rem; border-radius: .5rem; }
+#library-list .lib-open:hover { background: #1e293b; }
+#library-list .lib-del { color: #64748b; padding: .2rem .45rem; border-radius: .4rem; }
+#library-list .lib-del:hover { color: #fca5a5; background: #1e293b; }
+
+#export-chapters label { display: flex; gap: .5rem; align-items: baseline; padding: .2rem .4rem; border-radius: .4rem; cursor: pointer; }
+#export-chapters label:hover { background: #1e293b; }
+#export-chapters .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#export-chapters .d { font-size: .7rem; color: #64748b; font-family: ui-monospace, monospace; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; border: 2px solid #0f172a; }
+::-webkit-scrollbar-track { background: transparent; }
